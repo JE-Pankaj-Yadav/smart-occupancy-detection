@@ -1,0 +1,7 @@
+Flask>=3.0,<4.0
+python-dotenv>=1.0,<2.0
+opencv-python-headless>=4.10,<5.0
+ultralytics>=8.3,<9.0
+reportlab>=4.2,<5.0
+# For NVIDIA GPU support, use the PyTorch wheel appropriate to your CUDA version.
+torch>=2.2,<3.0

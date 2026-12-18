@@ -1,0 +1,18 @@
+EMAIL ALERT CONFIGURATION
+
+The automatic alert and Test Email use the same Gmail SMTP credentials.
+
+1. Open .env in the project folder.
+2. Set GMAIL_SENDER to the Gmail account that sends alerts.
+3. Set GMAIL_APP_PASSWORD to that account's 16-character Google App Password.
+4. Set GMAIL_RECEIVER to a fallback recipient. The receiver address saved in the
+   web dashboard (Alert settings > Save Email) takes priority.
+5. Save .env and restart the Flask application.
+
+Do not use your normal Gmail password. The uploaded ZIP did not contain a .env
+file, so this package includes placeholders rather than guessed credentials.
+
+Automatic alerts include a PDF report and, when available, a camera snapshot.
+If creating either attachment fails, the main alert email is still sent.
+Failed automatic sends are retried while the occupancy violation remains active,
+with a 30-second retry interval. Successful sends respect EMAIL_COOLDOWN_SECONDS.
